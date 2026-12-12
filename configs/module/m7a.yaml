@@ -1,0 +1,11 @@
+# @package _global_
+# Phase 7A' - event-bit (thresholded drift) DP via randomized response.
+module: m7a
+module_tag: M1_drift_sentinel
+phase: 7.5
+
+m7a:
+  dataset: core50
+  epsilons: [0.5, 1.0, 2.0, 3.0, 5.0, 8.0, 0]   # 0 => infinity (no DP, clean bits)
+  seeds: [0, 1, 2]
+  rr_trials: 20

@@ -1,0 +1,25 @@
+# @package _global_
+# M1 - Drift Sentinel (Phase 3). Synthetic-drift validation on CORe50 features.
+# Compares the two feature-distance modes (prev-window MMD vs nearest-M3-prototype)
+# x the entropy signal on/off, to show the fully-fused two-signal d.
+module: m1
+module_tag: M1_drift_sentinel
+phase: 3
+
+m1:
+  dataset: core50
+  label_key: category
+  window: 256            # sliding window size (256-512 embeddings, Section 8)
+  blocks_per_concept: 20 # each concept lasts this many windows before drift
+  n_concepts: 10         # number of distinct concepts in the stream
+  quantile: 0.95         # running-quantile adaptive threshold (90-95th pct, Section 8)
+  warmup: 20
+  min_threshold: 0.6
+  min_gap: 3             # refractory: suppress re-fires within this many windows
+  shuffle_within: true   # i.i.d.-within-concept synthetic stream (clean benchmark)
+  ent_weight: 0.3        # entropy share in the fused d (convex mix; 0 = MMD/dist only)
+  proto_budget: 40       # M3 bank size for the prototypes mode
+  per_concept: 2
+  adapt_reference: true
+  tol: 2                 # detection tolerance (windows) for F1/latency
+  seeds: [0, 1, 2, 3, 4]

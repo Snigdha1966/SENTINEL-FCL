@@ -1,0 +1,15 @@
+# @package _global_
+# M5 - Explainability on Avenue anomaly runs + federated attribution (Phase 8).
+module: m5
+module_tag: M5_explainability
+phase: 8
+
+backbone:
+  name: resnet18
+  frozen: true
+
+m5:
+  bank: 2000
+  temperature: 0.5
+  n_saliency: 3      # number of anomalous frames to attribute
+  ig_steps: 24       # Integrated Gradients steps

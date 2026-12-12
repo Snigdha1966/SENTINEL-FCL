@@ -1,0 +1,12 @@
+# Remote conda env (Section 2.3). Create on the GPU:
+#   conda env create -f environment.yml
+# torch/torchvision are installed via pip with the CUDA build matching the driver
+# (adjust the --index-url in README to the correct CUDA version).
+name: sentinel
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - -r requirements.txt

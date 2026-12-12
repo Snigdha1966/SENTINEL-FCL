@@ -1,0 +1,17 @@
+# @package _global_
+# M6 - Continual Anomaly Head on CUHK Avenue (Phase 8).
+module: m6
+module_tag: M6_anomaly_head
+phase: 8
+
+backbone:
+  name: resnet18
+  frozen: true
+
+m6:
+  dataset: avenue
+  budget: 2000        # normal-feature memory-bank size
+  k: 5                # kNN for the anomaly score
+  use_motion: true    # append per-video temporal delta (motion cue)
+  normalize: true     # L2-normalize features
+  seeds: [0, 1, 2]

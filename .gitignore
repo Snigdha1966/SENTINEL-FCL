@@ -1,0 +1,17 @@
+# Keep private data, experiment outputs, credentials and compiled files out of Git.
+/data/
+results/
+checkpoints/
+logs/
+raw_data/
+.env
+.env.*
+*.pem
+*.key
+*.pt
+*.pth
+*.ckpt
+*.pdf
+*.zip
+__pycache__/
+*.pyc

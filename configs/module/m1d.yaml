@@ -1,0 +1,27 @@
+# @package _global_
+# M1d - drift-TYPE generalization (P0-3): abrupt / gradual / recurring / covariate.
+module: m1d
+module_tag: M1_drift_sentinel
+phase: 3
+
+backbone:
+  name: resnet18
+  frozen: true
+
+m1d:
+  dataset: core50
+  label_key: category
+  window: 256
+  n_concepts: 10
+  blocks_per_concept: 20   # jittered +/-2 per seed
+  grad_windows: 6          # transition length for gradual drift
+  quantile: 0.95
+  warmup: 20
+  min_threshold: 0.6
+  min_gap: 3
+  proto_budget: 40
+  per_concept: 2
+  tol: 2
+  drift_types: [abrupt, gradual, recurring, covariate]
+  detectors: [previous, prototypes]   # previous = canonical two-window MMD; prototypes = ablation
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]   # 12 independently generated scenarios

@@ -1,0 +1,15 @@
+# @package _global_
+# M6 - ShanghaiTech frame-level anomaly (ResNet-18, like Avenue). Sprint.
+module: m6
+module_tag: M6_anomaly_head
+phase: 8
+backbone:
+  name: resnet18
+  frozen: true
+m6:
+  dataset: shanghaitech
+  budget: 2000
+  k: 5
+  use_motion: true
+  normalize: true
+  seeds: [0, 1, 2]

@@ -1,0 +1,59 @@
+# @package _global_
+# Green-trigger on a DRIFTING recurring-concept stream (D1-D4). Decisive test of drift-informed timing.
+module: gt
+module_tag: eval
+phase: 10
+
+backbone:
+  name: resnet18
+  frozen: true
+
+trigger:
+  dataset: core50
+  label_key: category
+  test_frac: 0.2
+  stream_mode: drift          # recurring-concept drifting stream
+  use_replay: false           # OFF -> the trigger's TIMING is what is tested, not M3 retention
+  drift_concepts: 8           # concepts in the vocabulary (recur over the stream)
+  drift_segments: 48          # number of stationary segments (concept runs)
+  drift_seg_len: 20           # batches per segment (long -> well-timed updates recover more)
+  drift_abrupt: true          # R5: abrupt (true) vs gradual (false) concept transitions
+  drift_gradual_len: 4        # R5: blend length (batches) when gradual
+  # R4 baselines
+  oracle_rate: 0.05           # oracle fires at change-points to match this update budget
+  adwin_delta: 0.1            # ADWIN confidence (smaller = more conservative/slower)
+  adwin_min_sub: 2            # ADWIN min elements each side of a candidate split
+  # loop
+  use_adapter: true
+  hidden: 256
+  adapter_lr: 5.0e-4
+  momentum: 0.9
+  batch_size: 32
+  sgd_steps: 2
+  proto_budget: 20
+  per_concept: 2
+  novelty_dist: 8.0
+  merge_dist: 2.0
+  replay_noise: 0.1
+  quantile: 0.95
+  warmup: 10
+  min_threshold: 0.6
+  min_gap: 3
+  tol: 2
+  # trigger
+  mode: fixed_mmd
+  stage1_variant: l2mean
+  ema_beta: 0.9
+  gate_percentile: 0.5
+  proxy_hist: 200
+  rho_star: 0.30
+  eta: 0.05
+  rho_window: 50
+  tau0: 0.6
+  period: 4
+  p_random: 0.30
+  # energy (FLOP-based estimate; see docs/ENERGY.md)
+  e_flop_j: 1.0e-11
+  e_bit_j: 1.0e-7
+  grid_gco2_per_kwh: 475.0
+  backbone_gflops: 0.6

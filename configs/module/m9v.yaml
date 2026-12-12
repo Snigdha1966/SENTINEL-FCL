@@ -1,0 +1,18 @@
+# @package _global_
+# Phase 9 - validate custom federated simulator vs real Flower (sync FedAvg).
+module: m9v
+module_tag: M4_aggregation
+phase: 9
+
+m9v:
+  dataset: core50
+  label_key: category
+  n_clients: 8
+  rounds: 15
+  local_epochs: 1
+  batch_size: 64
+  sgd_steps: 1
+  lr: 1.0e-2
+  momentum: 0.9
+  seeds: [0, 1, 2]
+  tolerance: 0.03    # |custom - flower| must be below this to "match within noise"

@@ -1,0 +1,42 @@
+# SENTINEL-FCL main Hydra config. Per-module overrides live in configs/module/.
+# Compose a module with:  python -m sentinel.train module=m2
+defaults:
+  - _self_
+  - module: none
+
+# --- reproducibility ---
+seed: 0
+deterministic: true
+
+# --- device (GPU-ONLY; the code aborts if CUDA is absent) ---
+device: cuda
+
+# --- roadmap bookkeeping (used for W&B tags + run naming) ---
+phase: 0
+module_tag: M0_infra
+
+# --- paths (relative to repo root on the GPU) ---
+paths:
+  datasets: data
+  cache: ${paths.datasets}/cache
+  checkpoints: checkpoints
+  results: results
+  logs: logs
+
+# --- frozen backbone ---
+backbone:
+  name: resnet18       # resnet18 (validated) | vit_s (needs timm)
+  frozen: true
+
+# --- experiment tracking (Weights & Biases) ---
+wandb:
+  enabled: false       # turn on with wandb.enabled=true once WANDB_API_KEY is set
+  project: sentinel-fcl
+  mode: online         # online | offline | disabled
+
+# Hydra: keep outputs tidy and timestamped under results/hydra.
+hydra:
+  run:
+    dir: results/hydra/${now:%Y%m%d-%H%M%S}
+  job:
+    chdir: false

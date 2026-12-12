@@ -1,0 +1,16 @@
+# @package _global_
+# M7p - differential privacy on the PROTOTYPE channel + MIA leakage (P1-6).
+module: m7p
+module_tag: eval
+phase: 7
+
+backbone:
+  name: resnet18
+  frozen: true
+
+m7p:
+  seed: 0
+  n_clients: 13
+  protos_per_client: 64
+  k: 5
+  epsilons: [1, 2, 4, 8, 1000000000]   # last = no-DP (sigma 0) reference

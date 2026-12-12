@@ -1,0 +1,12 @@
+# @package _global_
+# M6 - UCF-Crime unsupervised anomaly (I3D features). Sprint.
+module: m6u
+module_tag: M6_anomaly_head
+phase: 8
+backbone:
+  name: i3d
+  frozen: true
+m6u:
+  budget: 5000
+  k: 5
+  seeds: [0, 1, 2]

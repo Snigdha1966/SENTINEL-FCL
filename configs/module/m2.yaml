@@ -1,0 +1,17 @@
+# @package _global_
+# M2 - Event-Triggered Online Learner (Phase 2). Starter config from Section 8.
+module: m2
+module_tag: M2_online_learner
+phase: 2
+
+m2:
+  dataset: core50
+  label_key: category   # category (10-way) | obj (50-way)
+  test_frac: 0.2        # last fraction of each class (temporal tail) held out for test
+  use_adapter: true     # residual bottleneck adapter over frozen features
+  hidden: 256
+  adapter_lr: 5.0e-4
+  momentum: 0.9
+  batch_size: 32
+  sgd_steps: 2          # ~1-3 single-pass steps per batch (Section 8)
+  seeds: [0, 1, 2]      # repeat over 3-5 seeds for variance (Phase 2 first run: seed=cfg.seed)

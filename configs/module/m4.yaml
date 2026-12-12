@@ -1,0 +1,16 @@
+# @package _global_
+# M4 - Aggregation (Phase 5, synchronous FedAvg plumbing).
+module: m4
+module_tag: M4_aggregation
+phase: 5
+
+m4:
+  dataset: core50
+  label_key: category
+  n_clients: 8           # simulated cameras (dealt round-robin over train sessions)
+  rounds: 20
+  local_epochs: 1
+  batch_size: 64
+  sgd_steps: 1
+  lr: 1.0e-2
+  momentum: 0.9

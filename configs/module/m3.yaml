@@ -1,0 +1,44 @@
+# @package _global_
+# M3 - Prototype Memory + closed loop (Phase 4). Same class-IL protocol as M2.
+module: m3
+module_tag: M3_prototype_memory
+phase: 4
+
+m3:
+  dataset: core50
+  label_key: category
+  test_frac: 0.2
+  # M2 learner (matches Phase-2 baseline for a fair forgetting comparison)
+  use_adapter: true
+  hidden: 256
+  adapter_lr: 5.0e-4
+  momentum: 0.9
+  batch_size: 32
+  sgd_steps: 2
+  # M1 drift gate. CANONICAL d = two-window MMD feature-distribution distance (the F1=0.939
+  # detector). ref_mode/ent_weight are ABLATION flags: set ref_mode=prototypes and/or
+  # ent_weight>0 to reproduce the (empirically inferior) prototype-distance / entropy-fusion
+  # variants. Default = canonical MMD, which drives all four couplings (a/b/c/d).
+  ref_mode: previous     # canonical two-window MMD (prototypes = inferior ablation, F1 0.486)
+  ent_weight: 0.0        # entropy off by default (fusion dilutes MMD, F1 0.866 -> ablation only)
+  quantile: 0.95
+  warmup: 10
+  min_threshold: 0.6
+  min_gap: 3
+  # M3 prototype memory
+  proto_budget: 20       # bounded memory (~1-2 prototypes per concept, Section 8)
+  per_concept: 2
+  novelty_dist: 8.0
+  merge_dist: 2.0
+  replay_noise: 0.1
+  # loop toggles / ablations
+  use_replay: true          # M3 replay into M2 update (main anti-forgetting lever)
+  drift_gate_growth: true   # M3 grows a slot only when M1 flags drift
+  event_triggered: true     # FIX3: M2 learns ONLY in drift-triggered bursts (compute scales with drift)
+  active_windows: 8
+  # P0-1 coupling isolation: shared (single M1 d gates M2+M3) | decoupled (each module own trigger) |
+  # partial (M2+M3 share d; M4 independent -- == shared for this non-federated loop)
+  coupling: shared
+  decoupled_m2: uncertainty   # decoupled M2 trigger: uncertainty (own entropy quantile) | cadence
+  decoupled_cadence: 12       # fixed-cadence period if decoupled_m2=cadence
+  decoupled_ent_quantile: 0.95

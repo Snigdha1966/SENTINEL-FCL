@@ -1,0 +1,16 @@
+# @package _global_
+# Phase 9 - baselines + ablations, unified class-IL harness (CORe50).
+module: m9b
+module_tag: eval
+phase: 9
+
+m9b:
+  dataset: core50
+  budget: 20            # matched memory budget (stored vectors) across methods
+  methods: [naive, er, fcl_online, fedagc, sentinel, sentinel_noreplay, sentinel_nodriftgate]
+  seeds: [0, 1, 2]
+  use_adapter: true
+  adapter_lr: 5.0e-4
+  momentum: 0.9
+  batch_size: 32
+  sgd_steps: 2

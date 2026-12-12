@@ -1,0 +1,3 @@
+# @package _global_
+# Default: no module selected -> Phase 0 empty pipeline.
+module: none

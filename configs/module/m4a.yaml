@@ -1,0 +1,17 @@
+# @package _global_
+# M4 - Drift-Aware Async Aggregation + concept clustering (Phase 6).
+module: m4a
+module_tag: M4_aggregation
+phase: 6
+
+m4a:
+  dataset: core50
+  n_clients: 8
+  groups: 2               # disjoint category groups -> concept clusters (exposes spatial forgetting)
+  rounds: 20
+  local_epochs: 1
+  batch_size: 64
+  sgd_steps: 1
+  lr: 1.0e-2
+  trigger_eps: 0.05       # event-triggered: transmit while relative update norm exceeds this
+  staleness_half_life: 3.0

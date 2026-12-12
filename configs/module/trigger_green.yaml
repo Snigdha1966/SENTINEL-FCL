@@ -1,0 +1,52 @@
+# @package _global_
+# Green-AI energy-aware trigger (module gt). Additive; trigger.mode=fixed_mmd == the journal loop.
+module: gt
+module_tag: eval
+phase: 10
+
+backbone:
+  name: resnet18
+  frozen: true
+
+trigger:
+  dataset: core50
+  label_key: category
+  test_frac: 0.2
+  # --- loop (matches the journal closed loop) ---
+  use_adapter: true
+  hidden: 256
+  adapter_lr: 5.0e-4
+  momentum: 0.9
+  batch_size: 32
+  sgd_steps: 2
+  use_replay: true
+  proto_budget: 20
+  per_concept: 2
+  novelty_dist: 8.0
+  merge_dist: 2.0
+  replay_noise: 0.1
+  quantile: 0.95
+  warmup: 10
+  min_threshold: 0.6
+  min_gap: 3
+  tol: 2
+  # --- trigger mode: fixed_mmd | cascade | budget_ctrl | periodic | random | every_batch | no_update ---
+  mode: fixed_mmd
+  # G1 cascade cheap-gate
+  stage1_variant: l2mean      # l2mean | entropy_delta
+  ema_beta: 0.9
+  gate_percentile: 0.5        # low bar -> Stage-2 runs on the top (1-pct) fraction of batches
+  proxy_hist: 200
+  # G2 budget controller
+  rho_star: 0.30              # target update fraction (energy budget proxy)
+  eta: 0.05                   # controller gain
+  rho_window: 50              # sliding window for realised rho_hat
+  tau0: 0.6
+  # periodic / random
+  period: 4
+  p_random: 0.30
+  # --- energy constants (FLOP-based ESTIMATE; see docs/ENERGY.md; swept in the paper) ---
+  e_flop_j: 1.0e-11
+  e_bit_j: 1.0e-7
+  grid_gco2_per_kwh: 475.0
+  backbone_gflops: 0.6

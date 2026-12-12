@@ -1,0 +1,16 @@
+# @package _global_
+# Day-3 keystone: federated surveillance continual anomaly (ShanghaiTech scenes = clients).
+module: m9f
+module_tag: M4_aggregation
+phase: 8
+backbone:
+  name: resnet18
+  frozen: true
+m9f:
+  protos_per_client: 64     # M3 compressed prototypes per client (k-means)
+  k: 5                      # kNN for anomaly score
+  groups: 4                # M4 concept clusters over clients
+  rounds: 10               # stream chunks per client (for drift/event-triggering)
+  centralized_budget: 832  # raw-normal bank size for the data-sharing upper bound (~13*64)
+  er_budget: 64            # ER reference: raw reservoir per client (matched to protos_per_client)
+  seed: 0

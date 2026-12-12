@@ -1,0 +1,64 @@
+# @package _global_
+# R1: GENUINE multi-client federated green-trigger (K clients, staggered non-IID drift, real FedAvg).
+module: gtf
+module_tag: eval
+phase: 11
+
+backbone:
+  name: resnet18
+  frozen: true
+
+fed:
+  dataset: core50
+  label_key: category
+  test_frac: 0.2
+  # fleet
+  K: 13                     # clients
+  concepts: 8               # concept vocabulary (CORe50 categories)
+  n_segments: 24            # segments per client stream
+  seg_len: 12               # batches per segment (T_total = 288 batches / client)
+  rounds_R: 5               # FedAvg aggregation every R batches
+  aggregate: fedavg         # fedavg | feddrift | local (local = no aggregation)
+  cluster_thresh: 0.6       # FedDrift single-linkage threshold (x median pairwise head distance)
+  setting: "-"              # free-text label for the sweep (homo0.1 / hetero / frontier<r>)
+  # budgets
+  mode: budget_ctrl
+  rho_star: 0.1             # homogeneous budget
+  hetero: false             # if true: half clients rho_scarce, half rho_generous
+  rho_scarce: 0.05
+  rho_generous: 0.3
+  # local loop
+  use_adapter: true
+  hidden: 256
+  adapter_lr: 5.0e-4
+  momentum: 0.9
+  batch_size: 32
+  sgd_steps: 2
+  use_replay: false
+  proto_budget: 20
+  per_concept: 2
+  novelty_dist: 8.0
+  merge_dist: 2.0
+  replay_noise: 0.1
+  # trigger internals
+  quantile: 0.95
+  warmup: 10
+  min_threshold: 0.6
+  min_gap: 3
+  tol: 2
+  ema_beta: 0.9
+  stage1_variant: l2mean
+  gate_percentile: 0.5
+  proxy_hist: 200
+  tau0: 0.6
+  eta: 0.05
+  rho_window: 50
+  period: 4
+  p_random: 0.1
+  adwin_delta: 0.1
+  adwin_min_sub: 2
+  # energy (FLOP/byte-based estimate; docs/ENERGY.md)
+  e_flop_j: 1.0e-11
+  e_bit_j: 1.0e-7
+  grid_gco2_per_kwh: 475.0
+  backbone_gflops: 0.6

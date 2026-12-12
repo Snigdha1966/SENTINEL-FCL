@@ -1,0 +1,17 @@
+# @package _global_
+# M9d - federated surveillance with PER-CAMERA TEMPORAL DRIFT (P0-4): full loop end-to-end.
+module: m9d
+module_tag: M4_aggregation
+phase: 8
+
+backbone:
+  name: resnet18
+  frozen: true
+
+m9d:
+  seed: 0
+  n_clients: 6            # each client = a timeline of several ShanghaiTech scenes (drift at changes)
+  protos_per_event: 24    # M3 prototypes added per drift event (k-means of the chunk)
+  k: 5                    # kNN for anomaly score
+  groups: 3               # M4 concept clusters over clients
+  rounds: 12              # chunks per client stream (drift/event granularity)

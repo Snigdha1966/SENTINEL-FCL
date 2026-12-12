@@ -1,0 +1,14 @@
+# @package _global_
+# Phase 7 - Privacy: DP on drift scalar + Opacus DP-SGD + membership inference.
+module: m7
+module_tag: M1_drift_sentinel
+phase: 7
+
+m7:
+  dataset: core50
+  dp_sigmas: [0.0, 0.05, 0.1, 0.2, 0.5, 1.0]   # Gaussian noise std on drift scalar d
+  target_epsilons: [1.0, 3.0, 8.0]             # DP-SGD target epsilons (Opacus)
+  epochs: 5
+  lr: 0.5
+  batch_size: 512
+  mia_samples: 5000

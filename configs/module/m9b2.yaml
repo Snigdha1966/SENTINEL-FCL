@@ -1,0 +1,21 @@
+# @package _global_
+# Phase 9 (sprint) - full baseline field with EWC/LwF + fixed FCL-Online/FedAGC.
+module: m9b2
+module_tag: eval
+phase: 9
+
+m9b2:
+  dataset: core50
+  methods: [naive, ewc, lwf, er, fcl_online, fedagc, sentinel, sentinel_nogate]
+  budgets: [20, 200]
+  seeds: [0, 1, 2, 3, 4]
+  use_adapter: true
+  adapter_lr: 5.0e-4
+  momentum: 0.9
+  batch_size: 32
+  sgd_steps: 2
+  ewc_lambda: 1000000.0   # tuned: EWC engaged; still fails at class-IL (~chance) as expected
+  lwf_alpha: 1.0          # standard; LwF also fails at class-IL (stability-plasticity collapse)
+  lwf_T: 2.0
+  fedagc_asym_floor: 0.5  # ACGU asymmetry: min weight on the memory (old-task) objective under conflict
+  fedagc_rehearsal_bs: null   # centroid rehearsal batch (null -> match batch_size)

@@ -1,0 +1,20 @@
+# torch / torchvision are NOT listed here on purpose. They MUST be installed LAST,
+# from the CUDA build matching the GPU driver, or a transitive dep (e.g. avalanche)
+# will silently upgrade torch to a too-new CUDA wheel and break torch.cuda.
+# GPU driver 535.309.01 -> CUDA 12.2 -> use the cu121 wheels:
+#   pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121
+# (see scripts/_install_env.sh, which enforces this ordering).
+flwr>=1.8            # federated simulation
+avalanche-lib>=0.5  # continual-learning utilities
+opacus>=1.5,<1.6    # differential privacy (DP-SGD); <1.6 keeps torch 2.5.x (cu121) compatible
+scikit-learn>=1.3   # drift stats / clustering
+scipy>=1.11
+captum>=0.7         # explainability
+opencv-python-headless>=4.8  # video frame decoding (Avenue / anomaly datasets)
+matplotlib>=3.7     # explainability figures (M5 saliency / drift heatmaps)
+hydra-core>=1.3     # config management
+wandb>=0.16         # experiment tracking
+dvc>=3.0            # data versioning
+pytest>=7.4         # testing
+numpy>=1.24
+omegaconf>=2.3

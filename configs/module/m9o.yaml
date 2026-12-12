@@ -1,0 +1,16 @@
+# @package _global_
+# Optional: overlapping-camera surveillance federation (shared concept + local scarcity).
+module: m9o
+module_tag: M4_aggregation
+phase: 8
+backbone:
+  name: resnet18
+  frozen: true
+m9o:
+  scene: auto            # auto = most test-anomalous scene(s); or a specific id like "06"
+  n_scenes: 1            # 1 = single shared concept (primary); >1 also tests clustering
+  n_cameras: 6           # virtual cameras sharing the scene's normal concept
+  fractions: [0.1, 0.25, 0.5, 1.0]   # per-camera data fraction (scarcity sweep)
+  protos_per_client: 32
+  k: 5
+  seeds: [0, 1, 2]
